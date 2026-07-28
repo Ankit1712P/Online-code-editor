@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CodeCraft - Online Code Editor</title>
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins",sans-serif;
+}
+
+
+body{
+
+    background:#0f172a;
+    color:white;
+    height:100vh;
+    overflow:hidden;
+
+}
+
+
+/* Header */
+
+header{
+
+    height:60px;
+    background:#020617;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 25px;
+
+}
+
+
+.logo{
+
+    font-size:22px;
+    font-weight:bold;
+    color:#38bdf8;
+
+}
+
+
+
+button{
+
+    padding:10px 18px;
+
+    border:none;
+    border-radius:8px;
+
+    cursor:pointer;
+
+    background:#38bdf8;
+    color:#020617;
+
+    font-weight:bold;
+
+    margin-left:10px;
+
+}
+
+
+button:hover{
+
+    opacity:0.8;
+
+}
+
+
+
+/* Main */
+
+.container{
+
+    display:flex;
+
+    height:calc(100vh - 60px);
+
+}
+
+
+
+/* Editor */
+
+.editor{
+
+    width:50%;
+
+    padding:15px;
+
+    background:#111827;
+
+}
+
+
+
+textarea{
+
+    width:100%;
+
+    height:100%;
+
+    background:#020617;
+
+    color:#22c55e;
+
+    border:none;
+
+    outline:none;
+
+    resize:none;
+
+    padding:20px;
+
+    font-size:16px;
+
+    border-radius:10px;
+
+}
+
+
+
+/* Preview */
+
+
+.preview{
+
+    width:50%;
+
+    background:white;
+
+    padding:15px;
+
+}
+
+
+
+iframe{
+
+    width:100%;
+
+    height:100%;
+
+    border:none;
+
+    border-radius:10px;
+
+}
+
+
+
+@media(max-width:800px){
+
+
+.container{
+
+    flex-direction:column;
+
+}
+
+
+.editor,
+.preview{
+
+    width:100%;
+
+    height:50%;
+
+}
+
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+<header>
+
+
+<div class="logo">
+
+💻 CodeCraft Editor
+
+</div>
+
+
+
+<div>
+
+
+<button onclick="runCode()">
+
+Run
+
+</button>
+
+
+<button onclick="downloadCode()">
+
+Download
+
+</button>
+
+
+<button onclick="clearCode()">
+
+Clear
+
+</button>
+
+
+</div>
+
+
+</header>
+
+
+
+
+
+<div class="container">
+
+
+
+<div class="editor">
+
+
+<textarea id="code" 
+placeholder="Write your HTML, CSS and JavaScript code here..."></textarea>
+
+
+</div>
+
+
+
+
+
+<div class="preview">
+
+
+<iframe id="output"></iframe>
+
+
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+
+<script>
+
+
+let code = document.getElementById("code");
+
+let output = document.getElementById("output");
+
+
+
+// Load saved code
+
+code.value = localStorage.getItem("savedCode") || "";
+
+
+
+// Save automatically
+
+code.addEventListener("input",function(){
+
+localStorage.setItem(
+"savedCode",
+code.value
+);
+
+
+runCode();
+
+
+});
+
+
+
+
+// Run Code
+
+function runCode(){
+
+
+let result = output.contentWindow.document;
+
+
+result.open();
+
+
+result.write(code.value);
+
+
+result.close();
+
+
+}
+
+
+
+
+
+// Download Code
+
+function downloadCode(){
+
+
+let blob = new Blob(
+
+[code.value],
+
+{
+type:"text/html"
+}
+
+);
+
+
+
+let link=document.createElement("a");
+
+
+link.href=URL.createObjectURL(blob);
+
+
+link.download="my-code.html";
+
+
+link.click();
+
+
+
+}
+
+
+
+
+
+// Clear Editor
+
+function clearCode(){
+
+
+code.value="";
+
+
+localStorage.removeItem("savedCode");
+
+
+output.contentWindow.document.open();
+
+
+output.contentWindow.document.write("");
+
+
+output.contentWindow.document.close();
+
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>

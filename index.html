@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>CodeCraft - Multi Language Online IDE</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+body{
+    height:100vh;
+    background:linear-gradient(
+        135deg,
+        #0f172a,
+        #2563eb
+    );
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+}
+.card{
+    width:350px;
+    background:white;
+    color:#111827;
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+h1{
+    color:#2563eb;
+    margin-bottom:15px;
+}
+p{
+    color:#475569;
+    margin-bottom:20px;
+}
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:12px 25px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:16px;
+}
+button:hover{
+    background:#1d4ed8;
+}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>
+CodeCraft
+</h1>
+<p>
+A modern online code editor for HTML, CSS, and JavaScript 🚀
+</p>
+<button onclick="startCoding()">
+Start Coding
+</button>
+</div>
+<script>
+function startCoding() {
+    window.location.href = "codecraft.html";
+}
+</script>
+</body>
+</html>
